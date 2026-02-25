@@ -24,9 +24,7 @@ jobs:
         run: npm test
 
       - name: Deploy to GitHub Pages
-        if: success()
-        run: |
-          mkdir public
-          cp index.html public/
-          cp app.js public/
-          echo "Deployed!"
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
